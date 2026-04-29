@@ -1,0 +1,22 @@
+doctype html
+html
+  head
+    title Реєстрація
+    link(rel="stylesheet", href="https://cdn.jsdelivr.net/npm/water.css@2/out/water.css")
+  body
+    main
+      h1 Створити акаунт
+      if msg
+        p(style="color: red")= msg
+      
+      form(action="/auth/register", method="POST")
+        label Ім'я (Username)
+        input(type="text", name="username", required)
+        label Email
+        input(type="email", name="email", required)
+        label Пароль
+        input(type="password", name="password", required, minlength="8")
+        button(type="submit") Зареєструватися
+      
+      p Вже є акаунт? 
+        a(href="/auth/login") Увійти

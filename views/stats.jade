@@ -1,0 +1,22 @@
+doctype html
+html
+  head
+    title Статистика
+    link(rel="stylesheet", href="https://cdn.jsdelivr.net/npm/water.css@2/out/water.css")
+  body
+    a(href="/notes") ← До нотаток
+    h1 📊 Твоя статистика
+    div(style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px")
+      section
+        h2 Загальне
+        ul
+          li Всього нотаток: #{stats.total}
+          li За тиждень: #{stats.last_7d}
+          li Сер. довжина тексту: #{stats.avg_len} симв.
+      section
+        h2 Топ тегів
+        ol
+          each tag in topTags
+            li #{tag.name} (#{tag.count})
+    if longestTitle
+      p 🏆 Найдовший заголовок: **#{longestTitle}**

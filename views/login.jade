@@ -1,0 +1,18 @@
+doctype html
+html
+  head
+    title Вхід
+    link(rel="stylesheet", href="https://cdn.jsdelivr.net/npm/water.css@2/out/water.css")
+  body
+    h1 Вхід у систему
+    if msg
+      p(style="color: red")= msg
+    
+    form(action="/auth/login", method="POST")
+      label Email
+      input(type="email", name="email", required)
+      label Пароль
+      input(type="password", name="password", required)
+      button(type="submit") Увійти
+    
+    p Немає акаунту? (Використовуйте curl для реєстрації або створіть маршрут /register)

@@ -1,0 +1,32 @@
+doctype html
+html
+  head
+    title Мій Профіль
+    link(rel="stylesheet", href="https://cdn.jsdelivr.net/npm/water.css@2/out/water.css")
+  body
+    h1 Профіль: #{user.username}
+    p Email: #{user.email}
+
+    section
+      h2 Аватар
+      if user.avatar
+        img(src="/" + user.avatar, width="150", style="border-radius: 10px; display: block; margin-bottom: 10px;")
+      form(action="/profile/avatar", method="POST", enctype="multipart/form-data")
+        input(type="file", name="avatar")
+        button(type="submit") Завантажити фото
+
+    section
+      h2 Безпека
+      form(action="/profile/password", method="POST")
+        label Поточний пароль
+        input(type="password", name="currentPassword", required)
+        label Новий пароль (мін. 8 символів)
+        input(type="password", name="newPassword", required)
+        label Підтвердження
+        input(type="password", name="confirmPassword", required)
+        button(type="submit") Змінити пароль
+
+    footer
+      if msg
+        p(style="background: #eef; padding: 10px; border-radius: 5px;")= msg
+      a(href="/notes") До нотаток

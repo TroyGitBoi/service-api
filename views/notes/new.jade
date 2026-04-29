@@ -1,0 +1,16 @@
+doctype html
+html
+  head
+    title Нова нотатка
+    link(rel="stylesheet", href="https://cdn.jsdelivr.net/npm/water.css@2/out/water.css")
+  body
+    a(href="/notes") ← Назад
+    h1 ✍️ Створити нотатку
+    form(action="/notes", method="POST")
+      label Заголовок
+      input(type="text", name="title", required)
+      label Текст
+      textarea(name="content", rows="5")
+      label Теги (через кому)
+      input(type="text", name="tags", placeholder="work, personal, idea")
+      button(type="submit") Зберегти нотатку

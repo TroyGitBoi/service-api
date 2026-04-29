@@ -1,0 +1,17 @@
+doctype html
+html
+  head
+    title Редагування нотатки
+    link(rel="stylesheet", href="https://cdn.jsdelivr.net/npm/water.css@2/out/water.css")
+  body
+    a(href="/notes") ← Скасувати
+    h1 ✏️ Редагувати нотатку
+    
+    form(action="/notes/" + note.id, method="POST")
+      label Заголовок
+      input(type="text", name="title", value=note.title, required)
+      label Текст
+      textarea(name="content", rows="5")= note.content
+      label Теги (через кому)
+      input(type="text", name="tags", value=note.tags, placeholder="work, personal")
+      button(type="submit") ✅ Зберегти зміни
