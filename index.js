@@ -3,6 +3,7 @@ const session = require("express-session");
 const pgSession = require("connect-pg-simple")(session);
 const bcrypt = require("bcryptjs");
 const pool = require("./db");
+const notesRouter = require("./routes/notes");
 require("dotenv").config();
 
 const app = express();
@@ -95,6 +96,8 @@ app.get("/api/profile", requireAuth, (req, res) => {
         userData: { id: req.session.userId, name: req.session.username }
     });
 });
+
+app.use("/notes", notesRouter);
 
 // Запуск сервера (Крок 9)
 app.listen(PORT, () => {
